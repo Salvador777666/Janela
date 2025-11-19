@@ -10,7 +10,7 @@
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
 
-    <div vw class="enabled">
+    <div vw class="enabled" aria-hidden="true">
       <div vw-access-button class="active"></div>
       <div vw-plugin-wrapper>
         <div class="vw-plugin-top-row"></div>
@@ -22,7 +22,7 @@
       // Garante que o script está carregado antes de inicializar
       if (window.VLibras) { 
         new window.VLibras.Widget('https://vlibras.gov.br/app');
-      }
+      } 
     </script>
   </body>
 </html>

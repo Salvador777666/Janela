@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <title>Janela VLibras</title>
+</head>
+
+<body>
+
+  <!-- 🔵 Tela de carga -->
+  <div id="loading-screen">
+
+    <!-- Loader --->
+    <svg class="loader" viewBox="25 25 50 50">
+      <circle r="20" cy="50" cx="50"></circle>
+    </svg>
+
+    <p class="loading-text">Carregando Função...</p>
+  </div>
+
+  <!-- 🔵 Título -->
+  <h2>🧩 Tradutor VLibras</h2>
+
+  <!-- 🔵 Área de tradução -->
+  <div class="orden">
+    <div class="translation-box" data-vlibras>
+      <h3>Texto para tradução:</h3>
+      <p id="translated-text"></p>
+    </div>
+
+    <input 
+      type="text" 
+      placeholder="Digite sua mensagem para tradução..." 
+      id="input-preview"
+    />
+  </div>
+
+  
+
+  <!-- 🔵 VLibras -->
+  <div id="vlibras-container">
+    <div vw class="enabled">
+      <div vw-access-button class="active"></div>
+      <div vw-plugin-wrapper>
+        <div class="vw-plugin-top-wrapper"></div>
+      </div>
+    </div>
+  </div>
+  
+
+  <!-- 🔵 Scripts VLibras -->
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+
+  <script>
+    new window.VLibras.Widget("https://vlibras.gov.br/app");
+    
+    // ▶️ Input → P em tempo real
+    const inputPreview = document.getElementById("input-preview");
+    const translatedText = document.getElementById("translated-text");
+
+    if (inputPreview && translatedText) {
+      inputPreview.addEventListener("input", () => {
+        translatedText.textContent = inputPreview.value;
+      });
+    }
+
+    // ▶️ Tela de carga + Ativa o VLibras automaticamente
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+
+        const loading = document.getElementById("loading-screen");
+        loading.classList.add("fade-out");
+
+        setTimeout(() => {
+          loading.style.display = "none";
+        }, 800); 
+
+        const accessButton = document.querySelector("[vw-access-button]");
+        if (accessButton) {
+          accessButton.click();
+          console.log("✅ VLibras ativado automaticamente!");
+        }
+
+      }, 3000); 
+    });
+
+  </script>
+
+</body>
+</html>
